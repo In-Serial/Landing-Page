@@ -3,21 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InSerial — Dalla sorgente alla diagnostica</title>
-    <meta name="description" content="InSerial è un framework completo e gratuito per lo sviluppo e la diagnostica su microcontrollori: rilevamento pin, segnale in tempo reale, editor e terminale integrati.">
+    <title>InSerial — Framework gratuito per diagnostica di microcontrollori</title>
+    <meta name="description" content="InSerial è il framework gratuito per sviluppo e diagnostica su microcontrollori: rilevamento pin, segnale in tempo reale, editor di codice e terminale integrati.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#0b0d10">
-    <link rel="icon" href="public/icon/logo.png">
+    <link rel="canonical" href="https://www.inserial.com/">
+
+    <link rel="icon" type="image/png" href="public/icon/logo.png">
+    <link rel="apple-touch-icon" href="public/icon/logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="InSerial">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="InSerial — Dalla sorgente alla diagnostica">
+    <meta property="og:description" content="Framework gratuito per sviluppo e diagnostica su microcontrollori: rilevamento pin, segnale in tempo reale, editor e terminale integrati.">
+    <meta property="og:url" content="https://www.inserial.com/">
+    <meta property="og:image" content="https://www.inserial.com/public/icon/og-image.png">
+    <meta property="og:image:alt" content="InSerial — framework per la diagnostica di microcontrollori">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="InSerial — Dalla sorgente alla diagnostica">
+    <meta name="twitter:description" content="Framework gratuito per sviluppo e diagnostica su microcontrollori.">
+    <meta name="twitter:image" content="https://www.inserial.com/public/icon/og-image.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.inserial.com/#website",
+          "url": "https://www.inserial.com/",
+          "name": "InSerial",
+          "inLanguage": "it-IT"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.inserial.com/#software",
+          "name": "InSerial",
+          "description": "Framework gratuito per lo sviluppo e la diagnostica su microcontrollori: rilevamento pin, segnale in tempo reale, editor di codice e terminale integrati.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Windows, macOS, Linux",
+          "url": "https://www.inserial.com/",
+          "image": "https://www.inserial.com/public/icon/logo.png",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR",
+            "availability": "https://schema.org/PreOrder"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script>document.documentElement.classList.add('js-preload');</script>
+    <style>
+      .preloader{display:none;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;background:#0b0d10;color:#f4f6f8;transition:opacity .6s cubic-bezier(.22,1,.36,1),visibility .6s}
+      .js-preload .preloader{display:flex}
+      html.js-preload:not(.preload-done),html.js-preload:not(.preload-done) body{overflow:hidden}
+      .preload-done .preloader{opacity:0;visibility:hidden;pointer-events:none}
+      .preloader-logo{font-family:"VT323",ui-monospace,monospace;font-size:clamp(4.5rem,18vw,9rem);line-height:.9;letter-spacing:-.01em}
+      .preloader-logo::after{content:"_";color:#2C9AB6;animation:preloader-blink 1s steps(1) infinite}
+      .preloader-bar{width:min(320px,70vw);height:6px;border:1px solid rgba(255,255,255,.28);overflow:hidden}
+      .preloader-fill{display:block;width:100%;height:100%;background:var(--primary-alt);transform:scaleX(0);transform-origin:left}
+      .preloader-pct{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;letter-spacing:.08em;color:rgba(244,246,248,.48)}
+      @keyframes preloader-blink{50%{opacity:0}}
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=VT323&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=VT323&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="bg" data-frames="280"></canvas>
+    <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Caricamento di InSerial">
+        <div class="preloader-logo" aria-hidden="true">InSerial</div>
+        <div class="preloader-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="preloader-fill"></span></div>
+        <div class="preloader-pct" aria-hidden="true">0%</div>
+    </div>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const pre = document.getElementById('preloader');
+        const fill = pre.querySelector('.preloader-fill');
+        const pct = pre.querySelector('.preloader-pct');
+        const track = pre.querySelector('.preloader-bar');
+        const MIN_MS = 700;
+        const MAX_MS = 8000;
+        const t0 = performance.now();
+        let target = 0, shown = 0, fontsOk = false, finished = false;
+
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => (fontsOk = true));
+        addEventListener('bg:progress', e => {
+          const { done, total } = e.detail;
+          target = total ? done / total : 1;
+        });
+        addEventListener('bg:ready', () => (target = 1));
+
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          root.classList.add('preload-done');
+          pre.setAttribute('aria-busy', 'false');
+          dispatchEvent(new Event('preloader:done'));
+          setTimeout(() => { pre.remove(); root.classList.remove('js-preload'); }, 700);
+        };
+
+        const render = () => {
+          shown += (target - shown) * 0.12;
+          if (target - shown < 0.002) shown = target;
+          const p = Math.round(shown * 100);
+          fill.style.transform = 'scaleX(' + shown + ')';
+          pct.textContent = p + '%';
+          track.setAttribute('aria-valuenow', p);
+          const elapsed = performance.now() - t0;
+          if ((shown >= 1 && fontsOk && elapsed >= MIN_MS) || elapsed >= MAX_MS) finish();
+          else requestAnimationFrame(render);
+        };
+        pre.setAttribute('aria-busy', 'true');
+        requestAnimationFrame(render);
+      })();
+    </script>
+    <canvas id="bg" data-frames="280" aria-hidden="true"></canvas>
     <div class="veil" aria-hidden="true"></div>
 
-    <nav id="navbar" class="navbar">
+    <nav id="navbar" class="navbar" aria-label="Navigazione principale">
         <a class="logo" href="#home">InSerial</a>
         <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="navlinks">
             <span></span><span></span>
@@ -42,10 +152,10 @@
             </div>
         </div>
 
-        <section id="problem" class="problem" data-frame="21">
+        <section id="problem" class="problem" data-frame="21" aria-labelledby="problem-title">
             <div class="container">
                 <span class="section-tag reveal">01 — Il problema</span>
-                <h2 class="reveal">Un settore diviso in due.</h2>
+                <h2 id="problem-title" class="reveal">Un settore diviso in due.</h2>
                 <p class="section-text reveal">Da una parte software professionali e costosi, dall'altra strumenti gratuiti ma molto più complessi da usare. In mezzo, chi sviluppa su microcontrollori.</p>
                 <ul class="cards">
                     <li class="reveal">
@@ -64,10 +174,10 @@
             </div>
         </section>
 
-        <section id="solution" class="solution" data-frame="45">
+        <section id="solution" class="solution" data-frame="45" aria-labelledby="solution-title">
             <div class="container">
                 <span class="section-tag reveal">02 — La soluzione</span>
-                <h2 class="reveal">Tutto in un unico framework.<br><span class="muted">Gratis, senza limiti.</span></h2>
+                <h2 id="solution-title" class="reveal">Tutto in un unico framework.<br><span class="muted">Gratis, senza limiti.</span></h2>
                 <p class="section-text reveal">InSerial riunisce tutti gli strumenti necessari allo sviluppo e alla diagnostica sui dispositivi, senza limitazioni di alcun tipo.</p>
                 <ul class="cards">
                     <li class="reveal">
@@ -86,22 +196,22 @@
             </div>
         </section>
 
-        <section id="download" class="download" data-frame="76">
+        <section id="download" class="download" data-frame="76" aria-labelledby="download-title">
             <div class="container">
                 <span class="section-tag reveal">03 — Scarica</span>
-                <h2 class="reveal">Disponibile a breve <span class="badge">Prossimamente</span></h2>
-                <p class="section-text reveal">InSerial arriverà su tutti i principali sistemi operativi.</p>
+                <h2 id="download-title" class="reveal">Disponibile a breve <span class="badge">Prossimamente</span></h2>
+                <p class="section-text reveal">InSerial arriverà su tutti i principali sistemi operativi: Windows, macOS e Linux.</p>
 
                 <div class="platforms">
-                    <a class="platform reveal" href="#" aria-disabled="true">
+                    <a class="platform reveal" href="#download" aria-disabled="true">
                         <span class="platform-name">Windows</span>
                         <span class="platform-cta">Scarica per Windows</span>
                     </a>
-                    <a class="platform reveal" href="#" aria-disabled="true">
+                    <a class="platform reveal" href="#download" aria-disabled="true">
                         <span class="platform-name">macOS</span>
                         <span class="platform-cta">Scarica per macOS</span>
                     </a>
-                    <a class="platform reveal" href="#" aria-disabled="true">
+                    <a class="platform reveal" href="#download" aria-disabled="true">
                         <span class="platform-name">Linux</span>
                         <span class="platform-cta">Scarica per Linux</span>
                     </a>
@@ -109,11 +219,11 @@
             </div>
         </section>
 
-        <section id="contacts" class="contacts" data-frame="142">
+        <section id="contacts" class="contacts" data-frame="142" aria-labelledby="contacts-title">
             <div class="container">
                 <div class="contact-card reveal">
                     <span class="section-tag">04 — Contatti</span>
-                    <h2>Parliamone</h2>
+                    <h2 id="contacts-title">Parliamone</h2>
                     <p class="contact-text">Domande, segnalazioni o idee per InSerial? Scrivici: leggiamo tutto.</p>
 
                     <div class="contact-mail">
@@ -133,7 +243,7 @@
     <footer class="footer">
         <div class="footer-inner">
             <a class="footer-brand" href="#home">
-                <img src="public/icon/logo.png" alt="">
+                <img src="public/icon/logo.png" alt="Logo InSerial" width="32" height="32" loading="lazy">
                 <span>InSerial</span>
             </a>
             <p class="footer-tagline">Dalla sorgente alla diagnostica.</p>
@@ -143,7 +253,7 @@
                 <li><a href="privacy.html">Privacy policy</a></li>
             </ul>
         </div>
-        <p class="footer-year">2026 InSerial</p>
+        <p class="footer-year">© 2026 InSerial</p>
     </footer>
 
     <script>
@@ -201,14 +311,16 @@
             if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
           });
         }, { rootMargin: '0px 0px -10% 0px' });
-        items.forEach((el, i) => {
+        const startReveal = () => items.forEach((el, i) => {
           el.style.setProperty('--d', (i % 4) * 80 + 'ms');
           ro.observe(el);
         });
+        if (document.documentElement.classList.contains('preload-done')) startReveal();
+        else addEventListener('preloader:done', startReveal, { once: true });
       })();
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
     <script src="src/components/scripts/smooth-scroll.js" defer></script>
     <script src="src/components/scripts/bg-animation.js" defer></script>
 </body>
