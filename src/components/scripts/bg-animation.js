@@ -12,7 +12,7 @@
   const SMOOTHING = 0.05;
 
   const DESKTOP_COUNT = Number(canvas.dataset.framesDesktop) || 284;
-  const MOBILE_COUNT = Number(canvas.dataset.framesMobile) || 142;
+  const MOBILE_COUNT = Number(canvas.dataset.framesMobile) || DESKTOP_COUNT;
 
   let variant = 'mobile';
   if (matchMedia('(min-width: 768px)').matches) variant = 'desktop';
