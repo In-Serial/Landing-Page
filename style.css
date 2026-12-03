@@ -597,3 +597,50 @@ h2 .muted { color: rgba(255, 255, 255, .55); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.contact-stack{
+  display:inline-flex;
+  flex-direction:column;
+  gap:.75rem;
+  width:fit-content;
+  max-width:100%;
+}
+
+.contact-notify{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  width:0;
+  min-width:100%;
+  box-sizing:border-box;
+  padding:.9rem 1.1rem;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.04);
+  color:inherit;
+  text-decoration:none;
+  transition:border-color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.contact-notify-text{display:flex;flex-direction:column;gap:.25rem;text-align:left}
+
+.contact-notify strong{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.95rem;
+  font-weight:600;
+}
+
+.contact-notify small{
+  font-size:.8rem;
+  line-height:1.4;
+  opacity:.65;
+}
+
+.contact-notify:hover,
+.contact-notify:focus-visible{
+  border-color:var(--primary-alt, #2C9AB6);
+  background:rgba(44,154,182,.08);
+}
+.contact-notify:hover .contact-notify-arrow,
+.contact-notify:focus-visible .contact-notify-arrow{transform:translateX(4px)}
+.contact-notify:focus-visible{outline:2px solid var(--primary-alt, #2C9AB6);outline-offset:2px}
