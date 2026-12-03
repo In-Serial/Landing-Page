@@ -11,8 +11,8 @@
   const EXT = '.webp';
   const SMOOTHING = 0.05;
 
-  const DESKTOP_COUNT = Number(canvas.dataset.framesDesktop) || 142;
-  const MOBILE_COUNT = Number(canvas.dataset.framesMobile) || DESKTOP_COUNT;
+  const DESKTOP_COUNT = Number(canvas.dataset.framesDesktop) || 284;
+  const MOBILE_COUNT = Number(canvas.dataset.framesMobile) || 142;
 
   let variant = 'mobile';
   if (matchMedia('(min-width: 768px)').matches) variant = 'desktop';
@@ -70,7 +70,6 @@
   }
 
   function markDone(i) {
-    // conta ogni frame critico una sola volta, anche se il caricamento fallisce
     if (critical.delete(i)) {
       criticalDone++;
       report();
